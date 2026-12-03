@@ -1,0 +1,11 @@
+task,run_number,error_injected,status,attempts,execution_time,first_attempt_failed,recovered,oracle_passed,metamorphic_passed,metamorphic_skipped,final_output
+"Perform binary search for 20 in the sorted list [10, 15, 20, 25].",1,True,passed,2,27.94,True,True,True,True,False,Element 20 found at index 2.
+"Perform binary search for 20 in the sorted list [10, 15, 20, 25].",2,True,passed,2,32.59,True,True,True,True,False,Element 20 found at index 2.
+"Perform binary search for 20 in the sorted list [10, 15, 20, 25].",3,True,passed,2,31.44,True,True,True,True,False,Element 20 found at index 2.
+"Perform binary search for 20 in the sorted list [10, 15, 20, 25].",4,True,passed,2,31.42,True,True,True,True,False,Element 20 found at index 2.
+"Perform binary search for 20 in the sorted list [10, 15, 20, 25].",5,True,passed,2,31.58,True,True,True,True,False,Element 20 found at index 2.
+"Perform binary search for 20 in the sorted list [10, 15, 20, 25].",6,True,passed,2,31.36,True,True,True,True,False,Element 20 found at index 2.
+"Perform binary search for 20 in the sorted list [10, 15, 20, 25].",7,True,passed,2,31.65,True,True,True,True,False,Element 20 found at index 2.
+"Perform binary search for 20 in the sorted list [10, 15, 20, 25].",8,True,passed,2,32.27,True,True,True,True,False,Element 20 found at index 2.
+"Perform binary search for 20 in the sorted list [10, 15, 20, 25].",9,True,passed,2,35.32,True,True,True,True,False,Element 20 found at index 2.
+"Perform binary search for 20 in the sorted list [10, 15, 20, 25].",10,True,passed,2,33.46,True,True,True,True,False,Element 20 found at index 2.
