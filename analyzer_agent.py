@@ -13,12 +13,21 @@ llm = ChatOllama(
 
 
 # ==========================================
+# HELPER FUNCTION: CONVERT NUMBERS
+# ==========================================
+
+def convert_number(value):
+
+    return float(value) if "." in value else int(value)
+
+
+# ==========================================
 # ANALYZER AGENT
 # ==========================================
 
 def analyze_prompt(user_prompt):
 
-    prompt = user_prompt.lower()
+    prompt = user_prompt.lower().strip()
 
     print("\n========== ANALYZER DEBUG ==========")
     print("UPDATED ANALYZER CODE IS RUNNING")
@@ -30,16 +39,12 @@ def analyze_prompt(user_prompt):
 
     numbers = re.findall(r'-?\d+(?:\.\d+)?', prompt)
 
-    operands = [
-        float(n) if '.' in n else int(n)
-        for n in numbers
-    ]
+    operands = [convert_number(n) for n in numbers]
 
     operation = None
     expected_output = None
     error = None
 
-    # Structured fields
     target = None
     search_list = None
     task_type = "general"
@@ -52,22 +57,39 @@ def analyze_prompt(user_prompt):
 
         task_type = "binary_search"
 
+        # Format 1:
+        # Binary search for 25 in the sorted list [...]
+        #
+        # Format 2:
+        # Perform binary search to find 25 in the sorted list [...]
+        #
+        # Format 3:
+        # Use binary search to find 25 in the list [...]
+
         match = re.search(
-            r'binary search\s+for\s+(-?\d+(?:\.\d+)?)'
-            r'\s+in\s+(?:the\s+)?(?:sorted\s+)?list\s+(.+)',
+            r'binary\s+search\s+'
+            r'(?:(?:to\s+)?find|for)\s+'
+            r'(-?\d+(?:\.\d+)?)\s+'
+            r'in\s+(?:the\s+)?(?:sorted\s+)?list\s+(.+)',
             prompt
         )
+
+        # Format 4:
+        # Find 25 using binary search in the sorted list [...]
+
+        if not match:
+
+            match = re.search(
+                r'find\s+(-?\d+(?:\.\d+)?)\s+'
+                r'(?:using|with)\s+binary\s+search\s+'
+                r'in\s+(?:the\s+)?(?:sorted\s+)?list\s+(.+)',
+                prompt
+            )
 
         if match:
 
             # Extract target
-            target_text = match.group(1)
-
-            target = (
-                float(target_text)
-                if '.' in target_text
-                else int(target_text)
-            )
+            target = convert_number(match.group(1))
 
             # Extract list elements
             list_numbers = re.findall(
@@ -76,7 +98,7 @@ def analyze_prompt(user_prompt):
             )
 
             search_list = [
-                float(n) if '.' in n else int(n)
+                convert_number(n)
                 for n in list_numbers
             ]
 
@@ -124,7 +146,7 @@ def analyze_prompt(user_prompt):
 
             operation = "subtract"
 
-            # Handle "Subtract 15 from 50"
+            # Handle: Subtract 15 from 50
             if "from" in prompt and len(operands) >= 2:
 
                 operands = [operands[1], operands[0]]

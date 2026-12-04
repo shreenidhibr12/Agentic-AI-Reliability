@@ -1,0 +1,11 @@
+run,error_injected,first_attempt_failed,final_status,attempts,recovered,execution_time
+1,True,True,passed,2,True,39.51
+2,True,True,passed,2,True,36.04
+3,True,True,passed,2,True,22.03
+4,True,True,passed,2,True,22.11
+5,True,True,passed,2,True,21.11
+6,True,True,passed,2,True,21.65
+7,True,True,passed,2,True,21.37
+8,True,True,passed,2,True,21.01
+9,True,True,passed,2,True,21.65
+10,True,True,passed,2,True,21.35
